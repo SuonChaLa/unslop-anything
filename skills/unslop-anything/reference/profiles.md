@@ -11,7 +11,7 @@ A page or app that shows a design with sample data, usually one file.
 Run:
 
 - The detector (step 7). Hits that come from the brand (a brand gradient, a legend swatch that is not a status) go under Ask first, as step 4 says, and under Accepted once the user agrees.
-- The DOM probe (see below) at the widths in scope. Default: 1280 and 1440 wide. Add 375 and 768 only when phones are in scope.
+- The DOM probe (see below) at the widths in scope. Default: 375, 768, 1280, and 1920 wide, as step 5 says.
 - At most four screenshots: the main task screen, one detail view, one form or admin screen, and any width where the probe found overflow.
 
 Skip, and list under Not checked:
