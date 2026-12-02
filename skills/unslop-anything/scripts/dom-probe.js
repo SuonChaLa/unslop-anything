@@ -12,11 +12,6 @@
   function probe(options) {
     var o = options || {};
     var doc = g.document;
-    try {
-      doc.getAnimations().forEach(function (a) {
-        try { a.finish(); } catch (e) {}
-      });
-    } catch (e) {}
     var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || doc.body;
     var min = o.minTarget || 24;
     var words = (o.vocab || []).map(function (w) { return String(w).toLowerCase(); });
@@ -53,9 +48,9 @@
     var W = g.innerWidth;
     R.pageOverflow = doc.documentElement.scrollWidth - W;
     R.overflowOffenders = [].slice.call(doc.body.querySelectorAll("*")).filter(function (e) { var r = box(e); return r.width > 0 && r.right > W + 0.5; })
-      .slice(0, 8).map(function (e) { return label(e) + " right=" + Math.round(box(e).right) + " " + cs(e).position + (e.closest("[style*='overflow'],.tw") ? " in-scroller?" : ""); });
+      .slice(0, 8).map(function (e) { return label(e) + " right=" + Math.round(box(e).right) + " " + cs(e).position + (e.closest("[style*='overflow']") ? " in-scroller?" : ""); });
 
-    // meaning by colour alone: aria-hidden groups of empty, equal boxes with different fills
+    // meaning by color alone: aria-hidden groups of empty, equal boxes with different fills
     R.meaningAlone = all("[aria-hidden=true]").filter(function (e) {
       var k = [].slice.call(e.children);
       if (k.length < 3 || e.textContent.trim()) return false;
